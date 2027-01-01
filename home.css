@@ -38,7 +38,32 @@ h3{font-size:22px;letter-spacing:-.025em}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .panel{background:#0e1729;border:1px solid #243450;border-radius:18px;padding:24px;overflow:hidden}
 .panel p{font-size:15px;margin-top:12px}
-.icon{width:48px;height:48px;background:#163053;color:#77e4ff;padding:10px;border-radius:13px;margin-bottom:22px}
+.service-top,.service-head,#service-filters:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.service-top{margin:12px 0 30px;gap:22px}
+.service-top h2{margin:0}
+#service-filters:not([hidden]){gap:7px;justify-content:flex-start}
+#service-filters button{padding:9px 14px;border-radius:30px;font-size:14px;color:#c4d4ed;background:#101a2d}
+#service-filters [aria-pressed=true]{background:#70e2ff;color:#031528;border-color:transparent}
+.services [data-service=vision]{--tone:#71e7ff}
+.services [data-service=creative]{--tone:#ffb5d8}
+.services [data-service=ai]{--tone:#b8acff}
+.services [data-service=data]{--tone:#91beff}
+.services .panel:not([hidden]){display:flex;flex-direction:column;position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 6%,#0e1729),#0e1729 55%);transition:border-color .2s}
+.services .panel:is(:hover,:focus-within){border-color:var(--tone)}
+.service-head{margin-bottom:22px;color:#91a7c6;font:600 12px monospace;letter-spacing:2px}
+.icon{width:48px;height:48px;background:#163053;background:color-mix(in srgb,var(--tone) 12%,#0e1729);color:var(--tone);padding:10px;border-radius:13px}
+.services p{flex:1;margin-bottom:20px}
+.stack{font-size:13px;color:#c2d0e7;border-top:1px solid #293751;padding-top:16px}
+.services a{font-size:14px;font-weight:600;color:var(--tone);margin-top:10px}
+.services a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1001px){
+  .services:has([hidden]):has([data-service=data]:not([hidden])){grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:620px){
+  #service-filters button{font-size:13px;padding:9px 12px}
+  .service-top{margin-bottom:20px}
+  .services .panel{padding:20px}
+}
 .tint{background:#0a1121;border-block:1px solid #1c2940}
 .work{grid-template-columns:repeat(2,1fr)}
 .work .panel{padding:0 26px 26px}

@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="interview.css">
-<script defer src="drive-links.js"></script>
 <script defer src="interview.js"></script>
 </head>
 <body>
@@ -39,23 +38,176 @@
 </section>
 <section id="services" class="wrap block">
   <div class="fde-label">Services</div>
-  <h2>What we build</h2>
-  <div class="grid">
-    <article class="panel">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h9v7H4zM19 21h9v7h-9zM17 7h7v10M15 25H8V15"/></svg>
-      <h3>AI automation</h3><p>Route new enquiries, update records and assign follow-ups to the right team.</p>
+  <div class="service-top">
+    <h2>What we build</h2>
+    <div id="service-filters" role="group" aria-label="Filter services" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All services</button>
+      <button type="button" data-filter="vision" aria-pressed="false">Vision &amp; automation</button>
+      <button type="button" data-filter="creative" aria-pressed="false">Creative AI</button>
+      <button type="button" data-filter="ai" aria-pressed="false">Agents &amp; LLMs</button>
+      <button type="button" data-filter="data" aria-pressed="false">Data &amp; cloud</button>
+    </div>
+  </div>
+  <div class="grid services" aria-live="polite">
+    <article class="panel" data-service="vision">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 11V4h7m12 0h7v7m0 10v7h-7M10 28H3v-7M5 16Q16 2 27 16Q16 30 5 16ZM13 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>
+        <span aria-hidden="true">01</span>
+      </div>
+      <h3>Computer vision</h3>
+      <p>Track objects, count visitors and flag retail footage for staff to review.</p>
+      <div class="stack">YOLO · OpenCV</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Computer%20vision%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Computer vision on WhatsApp">Discuss on WhatsApp ↗</a>
     </article>
-    <article class="panel">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 11V4h7m12 0h7v7m0 10v7h-7M10 28H3v-7M5 16Q16 2 27 16Q16 30 5 16ZM13 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>
-      <h3>Computer vision</h3><p>Turn camera feeds into reviewable events for retail and fleet teams.</p>
+    <article class="panel" data-service="creative">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 10h26v17H3zM3 10l-1-5 26-3 1 5ZM13 14l8 5-8 5z"/></svg>
+        <span aria-hidden="true">02</span>
+      </div>
+      <h3>AI films &amp; animation</h3>
+      <p>Turn a storyboard into an animated short or a cinematic brand film.</p>
+      <div class="stack">Higgsfield · Kling · Google Veo</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20AI%20films%20%26%20animation%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss AI films &amp; animation on WhatsApp">Discuss on WhatsApp ↗</a>
     </article>
-    <article class="panel">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 5h24v18H14l-8 5v-5H4zM10 12h12m-12 5h8"/></svg>
-      <h3>AI chatbots</h3><p>Answer routine questions and pass complex requests to a person with context.</p>
+    <article class="panel" data-service="creative">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h7l15-7v22l-15-7H4ZM11 12v8m-5 0 2 7h5l-2-7M29 13v6"/></svg>
+        <span aria-hidden="true">03</span>
+      </div>
+      <h3>Commercial ads</h3>
+      <p>Show a product in use with a scripted launch video, promotional clip or social ad.</p>
+      <div class="stack">Google Flow · Higgsfield</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Commercial%20ads%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Commercial ads on WhatsApp">Discuss on WhatsApp ↗</a>
     </article>
-    <article class="panel">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 3 2 10l14 7 14-7ZM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>
-      <h3>Custom AI systems</h3><p>Connect models to your data, test them on real examples and integrate them into your tools.</p>
+    <article class="panel" data-service="ai">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M11 4h10v8H11zM3 21h9v8H3zM20 21h9v8h-9zM16 12v5M7 21v-4h18v4"/></svg>
+        <span aria-hidden="true">04</span>
+      </div>
+      <h3>AI agents</h3>
+      <p>Build agents that look up records, use approved tools and ask for review before acting.</p>
+      <div class="stack">LangGraph · MCP · Gemini</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20AI%20agents%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss AI agents on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="creative">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 3h16v26H8zM12 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 22q5-10 10 0M15 26h2"/></svg>
+        <span aria-hidden="true">05</span>
+      </div>
+      <h3>UGC &amp; AI avatars</h3>
+      <p>Create short product demos with a human presenter or an AI avatar.</p>
+      <div class="stack">HeyGen · Short-form video</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20UGC%20%26%20AI%20avatars%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss UGC &amp; AI avatars on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="creative">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 5h26v22H3zM3 23l8-8 6 6 4-4 8 8M18 11a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>
+        <span aria-hidden="true">06</span>
+      </div>
+      <h3>Product visuals</h3>
+      <p>Create product images and campaign variations for online stores.</p>
+      <div class="stack">SDXL · ComfyUI · DALL-E 3</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Product%20visuals%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Product visuals on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="creative">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 14v4m5-9v14m5-20v26m6-22v18m5-14v10m5-7v4"/></svg>
+        <span aria-hidden="true">07</span>
+      </div>
+      <h3>Voice &amp; sound</h3>
+      <p>Produce voiceovers, dubbed dialogue, lip sync and sound effects for ads and films.</p>
+      <div class="stack">ElevenLabs · Sound design</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Voice%20%26%20sound%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Voice &amp; sound on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="vision">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 3h10v9H3zM19 20h10v9H19zM17 7h7v9M15 25H8V16"/></svg>
+        <span aria-hidden="true">08</span>
+      </div>
+      <h3>AI automation</h3>
+      <p>Route enquiries, update records and assign follow-ups across your tools.</p>
+      <div class="stack">n8n · REST APIs</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20AI%20automation%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss AI automation on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="ai">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 5h24v18H14l-8 5v-5H4zM10 12h12m-12 5h8"/></svg>
+        <span aria-hidden="true">09</span>
+      </div>
+      <h3>AI chatbots</h3>
+      <p>Handle common questions on WhatsApp, Telegram or the web and pass complex cases to staff.</p>
+      <div class="stack">Rasa · LangChain</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20AI%20chatbots%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss AI chatbots on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="ai">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M15 28H5V4h14l6 6v4M18 4v7h7M9 15h6M9 20h4M16 21a5 5 0 1 0 10 0a5 5 0 1 0-10 0M25 25l5 5"/></svg>
+        <span aria-hidden="true">10</span>
+      </div>
+      <h3>Document search</h3>
+      <p>Ask questions about manuals and policies. Get answers with links to the relevant passages.</p>
+      <div class="stack">RAG · ChromaDB</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Document%20search%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Document search on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="ai">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 7h8m5 0h11M4 16h15m5 0h4M4 25h4m5 0h15M12 4h5v6h-5zM19 13h5v6h-5zM8 22h5v6H8z"/></svg>
+        <span aria-hidden="true">11</span>
+      </div>
+      <h3>LLM fine-tuning</h3>
+      <p>Adapt a language model to your examples and compare its answers against a baseline.</p>
+      <div class="stack">Hugging Face · LoRA · QLoRA</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20LLM%20fine-tuning%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss LLM fine-tuning on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="data">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 24a6 6 0 0 1-1-12 9 9 0 0 1 18 1 6 6 0 0 1-1 11M16 29V14m-6 6 6-6 6 6"/></svg>
+        <span aria-hidden="true">12</span>
+      </div>
+      <h3>Cloud deployment</h3>
+      <p>Serve models on GPUs and scale prediction APIs as traffic changes.</p>
+      <div class="stack">AWS EKS · Kubernetes · vLLM</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Cloud%20deployment%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Cloud deployment on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="vision">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 6h20v23H6zM12 3h8v6h-8zM11 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M9 25q5-9 10 0m0-6 2 2 3-4"/></svg>
+        <span aria-hidden="true">13</span>
+      </div>
+      <h3>Smart attendance</h3>
+      <p>Record opt-in webcam check-ins and export attendance logs to Excel for review.</p>
+      <div class="stack">OpenCV · pandas</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Smart%20attendance%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Smart attendance on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="vision">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 10V4h7m12 0h7v6m0 12v6h-7M10 28H3v-6M9 10h14M9 15h9M9 20h14M3 17h26"/></svg>
+        <span aria-hidden="true">14</span>
+      </div>
+      <h3>OCR & data entry</h3>
+      <p>Extract text and fields from scanned forms, then send uncertain entries for review.</p>
+      <div class="stack">OCR · Python</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20OCR%20%26%20data%20entry%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss OCR &amp; data entry on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="data">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 3v25h25M10 23v-6m7 6V12m7 11V7M9 11l6-5 3 2 7-6"/></svg>
+        <span aria-hidden="true">15</span>
+      </div>
+      <h3>Analytics dashboards</h3>
+      <p>Combine data from spreadsheets and databases to track sales, activity and trends.</p>
+      <div class="stack">Power BI · MySQL</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Analytics%20dashboards%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Analytics dashboards on WhatsApp">Discuss on WhatsApp ↗</a>
+    </article>
+    <article class="panel" data-service="data">
+      <div class="service-head">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M16 3 2 10l14 7 14-7ZM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>
+        <span aria-hidden="true">16</span>
+      </div>
+      <h3>Custom AI systems</h3>
+      <p>Train a model on your data, deploy it as an API and monitor its performance.</p>
+      <div class="stack">PyTorch · FastAPI · MLOps</div>
+      <a href="https://wa.me/918920581628?text=Hi%20Ajit%2C%20I'd%20like%20to%20discuss%20Custom%20AI%20systems%20for%20my%20business." target="_blank" rel="noopener" aria-label="Discuss Custom AI systems on WhatsApp">Discuss on WhatsApp ↗</a>
     </article>
   </div>
 </section>
@@ -113,6 +265,17 @@
 </main>
 <footer>© 2027 AI Future Space · Ajit Kumar <a href="products.html">Digital products</a><a href="#videos">Demos</a><a href="#">Back to top ↑</a></footer>
 <script>
+  const filters = document.querySelector('#service-filters')
+  filters.hidden = false
+  filters.addEventListener('click', event => {
+    const selected = event.target.closest('button')
+    if (!selected) return
+    const category = selected.dataset.filter
+    for (const button of filters.children) button.setAttribute('aria-pressed', button === selected)
+    for (const card of document.querySelectorAll('[data-service]')) {
+      card.hidden = category !== 'all' && card.dataset.service !== category
+    }
+  })
   const pause = document.querySelector('#pause')
   pause.onclick = () => {
     const orb = document.querySelector('#orb')

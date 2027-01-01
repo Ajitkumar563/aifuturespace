@@ -22,3 +22,13 @@ article+article .fde-cover{background:linear-gradient(145deg,#a577ff,#5022ba)}
 #library #interview{width:100%;padding:32px 0 0;scroll-margin-top:100px}
 #library #interview h2{font-size:clamp(24px,2.4vw,30px);margin:8px 0 18px}
 #library .banner>.label{background:#061329d9;padding:6px 9px;border-radius:5px;z-index:1;top:10px;left:10px}
+.purchase{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:22px}
+.purchase button{font:600 14px Arial,sans-serif;background:#69e3ff;border:0;color:#071426;border-radius:9px;padding:11px 15px;cursor:pointer}
+.purchase button:disabled,.purchase .cancel{background:#293c58;color:#dde9ff}
+.purchase button:disabled{cursor:default}
+.store-note{margin-top:18px;color:#b5c6e0;font-size:14px}
+.store-note a{color:#76deff;text-decoration:underline}
+.purchase-dialog{margin:auto;padding:26px;width:min(460px,94vw);background:#101c32;color:white;border:1px solid #354d70;border-radius:16px}
+.purchase-dialog::backdrop{background:#020611cc}
+.purchase-dialog label,.purchase-dialog p{display:block;margin:15px 0;font-size:15px;line-height:1.45}
+.purchase-dialog input:not([type=checkbox]){display:block;width:100%;padding:12px;font-size:16px;margin-top:6px;border-radius:6px;border:1px solid #7088a5}

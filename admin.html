@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store dashboard | AI Future Space</title>
+<link rel="stylesheet" href="/home.css">
+<style>
+main{padding:48px 0}h1{font-size:42px}h2{font-size:25px;margin-top:36px}
+strong{display:block;font-size:30px;color:#6ee3ff}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{white-space:nowrap;padding:12px;border-bottom:1px solid #2b3a53;text-align:left}
+th{color:#83daff}.scroll{overflow:auto}button{float:right}
+</style>
+<main class="wrap">
+<button onclick="location.reload()">Refresh</button>
+<p>AI FUTURE SPACE / PRIVATE</p><h1>Store dashboard</h1>
+<p id="status">Loading…</p><div class="grid" id="metrics"></div>
+<h2>Traffic · last 30 days</h2>
+<p>Counts include repeat visits. A guide click opens checkout. These counts are not unique people.</p>
+<div class="scroll"><table id="traffic"></table></div>
+<h2>Latest 100 orders</h2>
+<p>Pending means payment is unconfirmed. Paid means Drive access is queued. Shared means access was granted. Test orders never grant access.</p>
+<div class="scroll"><table id="orders"></table></div>
+</main>
+<script>
+function table(id,labels,rows){
+ const t=document.getElementById(id)
+ for(const [i,row] of [labels,...rows].entries()){
+   const tr=t.insertRow()
+   for(const cell of row){
+     const el=document.createElement(i?'td':'th')
+     el.textContent=cell||'—'
+     tr.append(el)
+   }
+ }
+ if(!rows.length)t.insertRow().insertCell().textContent='No records yet'
+}
+const money=n=>'₹'+(n/100).toLocaleString('en-IN')
+fetch('/api/report').then(r=>r.json()).then(({events,totals,orders})=>{
+ const sales=totals.find(t=>t.mode==='live')
+ const sum=event=>events.filter(e=>e.event===event).reduce((s,e)=>s+e.n,0)
+ document.getElementById('status').textContent='Updated '+new Date().toLocaleString()+' · Test payments: '+(totals.find(t=>t.mode==='test')?.sales||0)
+ for(const [name,count] of [['Views · 30 days',sum('view')],['Buy clicks · 30 days',sum('english')+sum('hinglish')],['Live orders paid · all time',sales?.sales||0],['Gross sales · all time',money(sales?.revenue||0)]]){
+   const card=document.createElement('div')
+   card.className='panel'
+   card.textContent=name
+   const value=document.createElement('strong')
+   value.textContent=count
+   card.append(value)
+   document.getElementById('metrics').append(card)
+ }
+ table('traffic',['Day (UTC)','Page','Event','Count'],events.map(e=>[e.day,e.page,e.event,e.n]))
+ table('orders',['Created','Mode','Edition','Amount','Status','Email','Phone','Order ID','Payment ID'],orders.map(o=>[new Date(o.created).toLocaleString(),o.mode,o.sku,money(o.amount),o.status,o.email,o.phone,o.id,o.payment]))
+}).catch(()=>document.getElementById('status').textContent='Report unavailable. Check login and reload.')
+</script></html>

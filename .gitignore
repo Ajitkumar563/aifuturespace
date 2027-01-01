@@ -1,1 +1,7 @@
 /private-guides/
+.env*
+!.env.example
+*.sqlite*
+*.pem
+*service-account*.json
+/store-data/
