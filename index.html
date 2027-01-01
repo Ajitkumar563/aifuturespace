@@ -563,6 +563,15 @@
     .whatsapp-float { padding:.85rem; }
   }
 
+  @media(max-width:1050px) {
+    nav .hide-mob { display:none }
+    nav { gap:1rem }
+  }
+  @media(max-width:650px) {
+    header nav .nav-cta { display:none }
+    header .logo { font-size:clamp(.74rem,3.3vw,1rem); gap:.25rem }
+    header nav a { font-size:.72rem }
+  }
   /* Fade-in on scroll via IntersectionObserver */
   .reveal {
     opacity:0; transform:translateY(28px);
@@ -581,6 +590,7 @@
     <a href="#services" class="hide-mob">Services</a>
     <a href="#projects" class="hide-mob">Projects</a>
     <a href="#videos" class="hide-mob">Videos</a>
+    <a href="products.html" style="color:var(--accent)">Products</a>
     <a href="#contact" class="nav-cta">Get Started</a>
   </nav>
 </header>
@@ -792,6 +802,7 @@
     <a href="#services">Services</a>
     <a href="#projects">Projects</a>
     <a href="#videos">Videos</a>
+    <a href="products.html">Digital Products</a>
     <a href="#contact">Contact</a>
     <a href="https://www.linkedin.com/in/ajit-kumar-9261a2114/" target="_blank">LinkedIn</a>
     <a href="https://www.youtube.com/@Ajitkm8" target="_blank">YouTube</a>

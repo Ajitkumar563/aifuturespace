@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Notes & Interview Prep | AI Future Space</title>
+<meta name="description" content="Explore AI engineering study guides, download sample notes and practice interview questions on computer vision, AI agents, deployment and MLOps.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#060b17;color:#f4f7ff;font:16px 'DM Sans',Arial,sans-serif}
+.wrap{width:min(1160px,90%);margin:auto}
+header, .hero{border-bottom:1px solid #202b42}
+nav,footer,.row,.actions,.filters,.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav,footer,.row{justify-content:space-between}
+nav{min-height:78px;font-size:14px;color:#aebbd4;gap:30px}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+.brand{font-size:20px;font-weight:800;color:white;margin-right:auto;gap:9px;letter-spacing:-.7px}
+.brand span,nav a:hover,nav [aria-current],small{color:#5ddcff}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;background:#101928;border:1px solid #30415c;padding:13px 21px;border-radius:9px;font-weight:600;font-size:15px}
+nav .btn{padding:10px 16px;font-size:14px}
+.primary,.filters [aria-pressed=true]{background:#65deff;color:#031323;border-color:transparent}
+button:hover,.btn:hover{border-color:#73dcff;filter:brightness(1.13)}
+.hero{overflow:hidden;background:radial-gradient(ellipse 46% 80% at 75% 55%,#182f67,transparent),linear-gradient(115deg,#070d1c,#080f23)}
+.intro{display:grid;grid-template-columns:54% 46%;align-items:center;padding:54px 0}
+small,.label{font:bold 12px monospace;letter-spacing:1.8px;text-transform:uppercase}
+small:before{content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:11px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(46px,5.6vw,80px);letter-spacing:-.06em;line-height:1.04;margin:21px 0}
+h1 span{background:linear-gradient(100deg,#5ee6ff,#769bff 62%,#b495ff);background-clip:text;color:transparent}
+p{color:#adbcd6;line-height:1.62}
+.intro p{max-width:510px;font-size:18px}
+.actions{margin-top:30px}
+.art{position:relative;display:grid;place-items:center;height:420px;perspective:1100px}
+.art:before{content:"";position:absolute;inset:-25% -40%;background:radial-gradient(#81afff55 1px,transparent 1.3px) center/20px 20px;mask-image:radial-gradient(ellipse,#000,transparent 72%)}
+.book{width:272px;height:365px;position:relative;transform:rotate(-10deg) rotateY(-22deg) rotateX(9deg);box-shadow:-18px 32px 40px #02061199;transition:transform .4s}
+.book:hover{transform:rotate(-5deg) rotateY(-12deg)}
+.book:before,.book:after{content:"";position:absolute;background:repeating-linear-gradient(#e4ecff,#91a7cd 2px);inset:100% 0 -15px 0;transform:skewX(-48deg);transform-origin:top;border-bottom:5px solid #184bbb}
+.book:after{inset:0 100% 0 -17px;transform:skewY(-45deg);transform-origin:right;background:linear-gradient(90deg,#142877,#295be3);border:none}
+.cover{position:absolute;inset:0;overflow:hidden;background:linear-gradient(150deg,#3179ff,#1436b6 50%,#08124b);padding:25px;box-shadow:inset 2px 1px 2px #b4ebff;border-radius:3px;text-align:left}
+.cover strong{display:block;font-size:44px;letter-spacing:-2.5px;line-height:1;margin:24px 0 10px}
+.cover svg{position:absolute;width:110%;left:-4%;bottom:0}
+.cover .label{font-size:10px}
+#library{padding:55px 0}
+h2{font-size:clamp(32px,3.2vw,46px);letter-spacing:-1.6px;margin-top:9px}
+.filters{gap:8px}
+.filters button{font-size:14px;padding:9px 16px;border-radius:30px;color:#bdcce3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.card{padding:0;overflow:hidden;background:#0d1526;border:1px solid #24314b;border-radius:16px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:0;font-weight:400}
+.banner{height:145px;position:relative;background:linear-gradient(115deg,#080f22,transparent),var(--tone);overflow:hidden}
+.banner svg{position:absolute;right:-8%;width:78%;top:50%;transform:translateY(-50%)}
+.banner .label{position:absolute;left:22px;top:24px;font-size:11px}
+.copy{padding:22px;display:grid;gap:12px;flex:1;grid-template-rows:auto 1fr auto}
+h3{font-size:23px;letter-spacing:-.7px}
+.copy b{color:#6ddfff;margin-top:10px}
+dialog{background:#101b30;color:white;border:1px solid #394e72;border-radius:18px;width:min(94%,620px);padding:30px}
+dialog::backdrop{background:#020614ce}
+dialog h2{font-size:30px;margin:23px 0 12px}
+dialog h3{font-size:19px;margin:20px 0 6px}
+form{float:right}
+form button{padding:5px 11px;font-size:20px}
+footer{padding:28px 0;border-top:1px solid #24314b;color:#adbed9}
+@media(max-width:950px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.art{transform:scale(.85)}
+nav{gap:14px}
+nav .secondary{display:none}
+}
+@media(max-width:720px){
+.intro,.grid{grid-template-columns:1fr}
+.intro{padding:42px 0 0}
+.art{height:350px;transform:scale(.72)}
+nav{min-height:66px}
+nav .btn{display:none}
+.brand{font-size:17px}
+h1{font-size:clamp(38px,10.6vw,62px)}
+.intro p{font-size:16px}
+.actions{gap:9px}
+.actions>*{font-size:14px;padding:12px}
+#library{padding:36px 0}
+.filters button{padding:8px 11px}
+}
+</style>
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="#55dfff" stroke-width="3"><path d="M2 28L15 4l13 24H17l-5-9"/></svg>AI <span>Future Space</span></a>
+<a class="secondary" href="index.html">Home</a>
+<a class="secondary" href="index.html#services">Services</a>
+<a href="#library" aria-current="page">Digital Products</a>
+<a class="btn" href="index.html#contact">Get in touch ↗</a>
+</nav></header>
+<main>
+<section class="hero"><div class="intro wrap">
+<div><small>AI engineering library</small>
+<h1>Study AI.<br><span>Build real skills.</span></h1>
+<p>Go from your first neural network to deploying AI in production. Explore concise notes, hands-on exercises and interview questions by Ajit Kumar.</p>
+<div class="actions"><a class="btn primary" href="#library">Explore notes ↓</a><button id="sample">Read a sample ↗</button></div></div>
+<div class="art" aria-hidden="true"><div class="book"><div class="cover">
+<span class="label">AI Future Space &nbsp; / &nbsp; 01</span>
+<strong>AI<br>Foundations</strong>Study notes & exercises
+<div id="waves"></div></div></div></div>
+</div></section>
+<section class="wrap" id="library">
+<div class="row"><div><small>Digital products</small><h2>Explore the library</h2></div>
+<div class="filters" aria-label="Filter products" role="group"></div></div>
+<div class="grid" aria-live="polite"></div>
+</section></main>
+<footer class="wrap">© AI Future Space · Ajit Kumar<a href="index.html">← Back to home</a></footer>
+<dialog aria-labelledby="title">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<small>Free sample</small><h2 id="title"></h2>
+<p id="lesson"></p><h3>Try it yourself</h3><p id="exercise"></p>
+<h3>Interview question</h3><p id="question"></p>
+<p style="margin-top:22px">The 3-page PDF includes a worked solution, an interview answer and a practice project.</p>
+<div class="actions"><a class="btn primary" id="download">Free PDF sample ↓</a><a class="btn" id="request">Get price on WhatsApp ↗</a></div>
+</dialog>
+<script>
+const products = [
+['AI Foundations','Core AI','#165bc9','Learn how models make predictions and how to measure their mistakes.',
+'A spam filter labels each email as spam or legitimate. A false positive sends a legitimate email to spam. Precision measures how many flagged emails really are spam. Recall measures how much of the actual spam the filter caught.',
+'The filter flags 20 messages. Of those, 16 are spam. There are 40 spam messages in total. Check your results against 80% precision and 40% recall.',
+'When would you accept lower recall to improve precision?'],
+['Computer Vision','Core AI','#087e86','Work through image classification, object detection and bounding boxes.',
+'Classification assigns a label to an image. Detection locates individual objects. Intersection over union (IoU) compares a predicted box with a reference box by dividing their overlap area by their combined area, counting the overlap once.',
+'Draw two 10 × 10 boxes shifted horizontally by 5 units. Their overlap is 50 and their union is 150. Calculate IoU.',
+'Why can a detector predict the right class and still fail an IoU threshold?'],
+['Deep Learning','Core AI','#7235bd','Trace gradients, understand training curves and spot overfitting.',
+'Backpropagation uses the chain rule to compute gradients. The optimizer then updates weights. Falling training loss alongside rising validation loss can indicate that the network is fitting details that do not generalize.',
+'Compare validation losses of 0.52, 0.41 and 0.48 across three epochs. Choose a checkpoint using validation loss alone and explain why.',
+'Why keep a separate test set after choosing the best epoch?'],
+['Gemini','GenAI','#4154ac','Design prompts and check model outputs against source text.',
+'For extraction, define the fields you need and what to return when evidence is missing. Validate both the output structure and its factual consistency with the input.',
+'Ask Gemini to extract owner and deadline from “Priya will review the proposal.” Specify null for missing fields. Verify that the deadline stays null.',
+'How would you test for invented values across a set of documents?'],
+['Agentic AI','GenAI','#a03973','Design tool calls, approval steps and stopping conditions for agents.',
+'An agent can choose a tool, observe its result and decide what to do next. Limit available actions to the task. Separate drafting from sending so a human can review the recipient and content.',
+'Sketch a support agent that looks up an order and drafts a reply. Add a stopping rule for a missing order and a maximum number of tool calls.',
+'How would you prevent duplicate actions when a tool times out?'],
+['Model Deployment','Production','#096ba8','Turn a trained model into a service and test it before release.',
+'Package preprocessing with the model so training and serving use the same transformations. Check input shapes and compare endpoint predictions against saved examples before sending live traffic.',
+'Test a vision endpoint with a valid RGB image, a grayscale image and an empty file. Define the expected response for each.',
+'What would you check if local predictions differ from the deployed service?'],
+['MLOps','Production','#127766','Track experiments, monitor drift and plan a model rollback.',
+'Version the training data, code, model and configuration together. A shift in incoming features can signal drift. Confirm its effect on model quality with labeled outcomes when available.',
+'Design a dashboard for a delivery-time model. Track input distance, prediction latency and absolute error by city.',
+'What evidence would justify rolling back a new model version?'],
+['AI Interview Prep','Interview Prep','#7942af','Practice explaining an end-to-end ML project and its trade-offs.',
+'Start with the decision your model supports. Explain the baseline, the data split and one failure case. Close with how you monitored performance after launch.',
+'Give a 90-second answer about a churn model. Explain why you trained on earlier months and evaluated on a later month.',
+'Your model scores well offline but performs poorly in production. How would you investigate?']
+]
+const select = s => document.querySelector(s)
+function artwork(index){
+  let paths=''
+  for(let i=0;i<42;i++){
+    const y=26+i*3
+    const a=110*Math.cos(index*1.3+i/18)
+    const b=100*Math.sin(index*2+i/14)
+    paths+='<path d="M-10 '+y+' C110 '+(y+a)+' 165 '+(y-b)+' 320 '+(y-30)+'"/>'
+  }
+  return '<svg aria-hidden="true" viewBox="0 0 300 180" fill="none" stroke="#adfaff" stroke-width=".85">'+paths+'</svg>'
+}
+select('#waves').innerHTML=artwork(0)
+const modal=select('dialog')
+function preview(i){
+  const [name,,,summary,lesson,exercise,question]=products[i]
+  select('#title').textContent=name
+  select('#lesson').textContent=lesson
+  select('#exercise').textContent=exercise
+  select('#question').textContent=question
+  const download=select('#download')
+  download.download=name+' - Sample.pdf'
+  download.href='samples/'+name.toLowerCase().replaceAll(' ','-')+'.pdf'
+  select('#request').href='https://wa.me/918920581628?text='+encodeURIComponent('Hi Ajit, could you share availability and pricing for the '+name+' guide?')
+  modal.showModal()
+  modal.scrollTop=0
+}
+select('#sample').onclick=()=>preview(0)
+function render(category){
+  for(const button of select('.filters').children){
+    button.setAttribute('aria-pressed',button.textContent===category)
+  }
+  const grid=select('.grid')
+  grid.replaceChildren()
+  products.forEach(([name,group,color,summary],i)=>{
+    if(category!=='All' && category!==group)return
+    const card=document.createElement('button')
+    card.className='card'
+    card.style.setProperty('--tone',color)
+    card.innerHTML='<span class="banner">'+artwork(i+1)+'<span class="label">'+group+' / 0'+(i+1)+'</span></span>'+
+      '<span class="copy"><span style="font-size:23px;font-weight:700">'+name+'</span><span style="color:#adbcd6;line-height:1.6">'+summary+'</span><b>Preview sample ↗</b></span>'
+    card.onclick=()=>preview(i)
+    grid.append(card)
+  })
+}
+for(const category of new Set(['All',...products.map(p=>p[1])])){
+  const button=document.createElement('button')
+  button.textContent=category
+  button.onclick=()=>render(category)
+  select('.filters').append(button)
+}
+render('All')
+</script>
+</html>
