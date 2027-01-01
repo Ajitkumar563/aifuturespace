@@ -5,6 +5,9 @@
 <title>AI Notes & Interview Prep | AI Future Space</title>
 <meta name="description" content="Explore AI engineering study guides, download sample notes and practice interview questions on computer vision, AI agents, deployment and MLOps.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="interview.css">
+<script defer src="drive-links.js"></script>
+<script defer src="interview.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#060b17;color:#f4f7ff;font:16px 'DM Sans',Arial,sans-serif}
@@ -46,12 +49,23 @@ h2{font-size:clamp(32px,3.2vw,46px);letter-spacing:-1.6px;margin-top:9px}
 .filters button{font-size:14px;padding:9px 16px;border-radius:30px;color:#bdcce3}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
 .card{padding:0;overflow:hidden;background:#0d1526;border:1px solid #24314b;border-radius:16px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:0;font-weight:400}
-.banner{height:145px;position:relative;background:linear-gradient(115deg,#080f22,transparent),var(--tone);overflow:hidden}
-.banner svg{position:absolute;right:-8%;width:78%;top:50%;transform:translateY(-50%)}
-.banner .label{position:absolute;left:22px;top:24px;font-size:11px}
-.copy{padding:22px;display:grid;gap:12px;flex:1;grid-template-rows:auto 1fr auto}
+.banner{height:220px;position:relative;background:radial-gradient(ellipse at 65% 65%,var(--tone),#091325 82%);overflow:hidden;display:grid;place-items:center;perspective:800px}
+.banner:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff2b 1px,transparent 1px) center/16px 16px}
+.banner>.label{position:absolute;left:16px;top:17px;font-size:10px;color:#d7e6ff;letter-spacing:1px}
+.mini{position:relative;display:block;width:126px;height:168px;transform:translateX(12px) rotate(-9deg) rotateY(-18deg);box-shadow:-9px 17px 18px #02081899;transition:transform .3s}
+.mini:before{content:"";position:absolute;inset:0 100% 0 -8px;background:linear-gradient(90deg,#0b1329,var(--tone));transform:skewY(-42deg);transform-origin:right}
+.mini:after{content:"";position:absolute;inset:100% 0 -7px;background:repeating-linear-gradient(#fff,#92abc6 2px);transform:skewX(-48deg);transform-origin:top;border-bottom:2px solid var(--tone)}
+.mini .cover{padding:12px;background:linear-gradient(145deg,#ffffff30,transparent 42%,#061127cf),var(--tone);font-size:8px;letter-spacing:1px;font-weight:700}
+.mini strong{font-size:20px;letter-spacing:-.9px;margin:11px 0 0;line-height:1.08}
+.mini svg{bottom:1px;width:100%;left:0}
+@media(prefers-reduced-motion:no-preference){
+.card:is(:hover,:focus-visible) .mini{transform:translate(12px,-4px) rotate(-3deg) scale(1.05)}
+}
+.detail{font-size:13px;color:#b6c8e7;padding-top:14px;border-top:1px solid #26344d}
+.copy{padding:22px;display:grid;gap:12px;flex:1;grid-template-rows:auto 1fr auto auto}
 h3{font-size:23px;letter-spacing:-.7px}
-.copy b{color:#6ddfff;margin-top:10px}
+.copy b{color:#6ddfff}
+
 dialog{background:#101b30;color:white;border:1px solid #394e72;border-radius:18px;width:min(94%,620px);padding:30px}
 dialog::backdrop{background:#020614ce}
 dialog h2{font-size:30px;margin:23px 0 12px}
@@ -91,8 +105,8 @@ h1{font-size:clamp(38px,10.6vw,62px)}
 <section class="hero"><div class="intro wrap">
 <div><small>AI engineering library</small>
 <h1>Study AI.<br><span>Build real skills.</span></h1>
-<p>Go from your first neural network to deploying AI in production. Explore concise notes, hands-on exercises and interview questions by Ajit Kumar.</p>
-<div class="actions"><a class="btn primary" href="#library">Explore notes ↓</a><button id="sample">Read a sample ↗</button></div></div>
+<p>Prepare for Forward Deployed Engineer interviews or explore eight short AI guides by Ajit Kumar. Work through a real problem, check your solution and practise explaining it in an interview.</p>
+<div class="actions"><a class="btn primary" href="#library">Explore notes ↓</a><a class="btn" href="#interview">FDE interview prep ↓</a></div></div>
 <div class="art" aria-hidden="true"><div class="book"><div class="cover">
 <span class="label">AI Future Space &nbsp; / &nbsp; 01</span>
 <strong>AI<br>Foundations</strong>Study notes & exercises
@@ -101,6 +115,7 @@ h1{font-size:clamp(38px,10.6vw,62px)}
 <section class="wrap" id="library">
 <div class="row"><div><small>Digital products</small><h2>Explore the library</h2></div>
 <div class="filters" aria-label="Filter products" role="group"></div></div>
+<section id="interview" aria-label="Forward Deployed Engineer interview guides"></section>
 <div class="grid" aria-live="polite"></div>
 </section></main>
 <footer class="wrap">© AI Future Space · Ajit Kumar<a href="index.html">← Back to home</a></footer>
@@ -110,7 +125,7 @@ h1{font-size:clamp(38px,10.6vw,62px)}
 <p id="lesson"></p><h3>Try it yourself</h3><p id="exercise"></p>
 <h3>Interview question</h3><p id="question"></p>
 <p style="margin-top:22px">The 3-page PDF includes a worked solution, an interview answer and a practice project.</p>
-<div class="actions"><a class="btn primary" id="download">Free PDF sample ↓</a><a class="btn" id="request">Get price on WhatsApp ↗</a></div>
+<div class="actions"><a class="btn primary" id="download">Free PDF sample ↓</a></div>
 </dialog>
 <script>
 const products = [
@@ -169,24 +184,39 @@ function preview(i){
   const download=select('#download')
   download.download=name+' - Sample.pdf'
   download.href='samples/'+name.toLowerCase().replaceAll(' ','-')+'.pdf'
-  select('#request').href='https://wa.me/918920581628?text='+encodeURIComponent('Hi Ajit, could you share availability and pricing for the '+name+' guide?')
   modal.showModal()
   modal.scrollTop=0
 }
-select('#sample').onclick=()=>preview(0)
+
+const illustrations=[
+  artwork(0),
+  '<path d="M70 58V20h42m76 0h42v38m0 60v38h-42m-76 0H70v-38M45 90Q150 -22 255 90Q150 202 45 90Z"/><circle cx="150" cy="90" r="35"/><circle cx="150" cy="90" r="12" fill="white"/>',
+  [35,90,145].map(y=>[20,65,110,155].map(z=>'<path d="M50 '+y+' L150 '+z+' L250 '+y+'"/><circle cx="150" cy="'+z+'" r="8"/><circle cx="50" cy="'+y+'" r="8"/><circle cx="250" cy="'+y+'" r="8"/>').join('')).join(''),
+  '<path d="M150 5Q160 82 238 90Q160 98 150 175Q140 98 62 90Q140 82 150 5Z" fill="#e9ffff"/><path d="M230 8q3 24 27 27q-24 3-27 27q-3-24-27-27q24-3 27-27Z"/>',
+  [0,60,120,180,240,300].map(a=>'<g transform="rotate('+a+' 150 90)"><path d="M150 90V35"/><circle cx="150" cy="22" r="12"/></g>').join('')+'<circle cx="150" cy="90" r="20" fill="white"/>',
+  [60,30,0].map(y=>'<path transform="translate(0 '+y+')" d="M150 9L244 51L150 94L56 51Z" fill="#11386a"/>').join(''),
+  '<path d="M150 90C30 -93 0 273 150 90S300 273 150 90Z" stroke-width="10"/><circle cx="105" cy="48" r="12" fill="white"/>',
+  '<path d="M50 22H202V111H115L74 143V111H50ZM205 60H253V143H226V165L194 143H135V116M85 53H165M85 78H142"/>'
+]
+function coverArt(i){
+  if(i===0)return illustrations[0]
+  return '<svg viewBox="0 0 300 180" fill="none" stroke="#cefcff" stroke-width="4">'+illustrations[i]+'</svg>'
+}
 function render(category){
   for(const button of select('.filters').children){
     button.setAttribute('aria-pressed',button.textContent===category)
   }
   const grid=select('.grid')
   grid.replaceChildren()
+  select('#interview').hidden = !['All','Interview Prep'].includes(category)
   products.forEach(([name,group,color,summary],i)=>{
     if(category!=='All' && category!==group)return
     const card=document.createElement('button')
     card.className='card'
     card.style.setProperty('--tone',color)
-    card.innerHTML='<span class="banner">'+artwork(i+1)+'<span class="label">'+group+' / 0'+(i+1)+'</span></span>'+
-      '<span class="copy"><span style="font-size:23px;font-weight:700">'+name+'</span><span style="color:#adbcd6;line-height:1.6">'+summary+'</span><b>Preview sample ↗</b></span>'
+    card.innerHTML='<span class="banner"><span class="label">'+group+'</span>'+
+      '<span class="mini" aria-hidden="true"><span class="cover">GUIDE / 0'+(i+1)+'<strong>'+name+'</strong>'+coverArt(i)+'</span></span></span>'+
+      '<span class="copy"><span style="font-size:23px;font-weight:700">'+name+'</span><span style="color:#adbcd6;line-height:1.6">'+summary+'</span><span class="detail">3 pages · Solved exercise · Mini project</span><b>Preview free sample ↗</b></span>'
     card.onclick=()=>preview(i)
     grid.append(card)
   })
@@ -197,6 +227,7 @@ for(const category of new Set(['All',...products.map(p=>p[1])])){
   button.onclick=()=>render(category)
   select('.filters').append(button)
 }
-render('All')
+select('a[href="#interview"]').onclick=()=>render('Interview Prep')
+render(location.hash==='#interview'?'Interview Prep':'All')
 </script>
 </html>

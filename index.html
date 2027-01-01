@@ -7,7 +7,7 @@
 <meta name="description" content="AI automation, computer vision and custom AI systems for businesses.">
 <meta name="author" content="Ajit Kumar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #050810;
@@ -18,9 +18,9 @@
     --accent2: #7b2fff;
     --glow: rgba(0,180,255,0.25);
     --text: #e8f0fe;
-    --muted: #8a9bbf;
+    --muted: #adbedb;
     --white: #ffffff;
-    --font-head: 'Syne', sans-serif;
+    --font-head: 'DM Sans',Arial,sans-serif;
     --font-body: 'DM Sans', sans-serif;
   }
 
@@ -32,7 +32,7 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
-    font-weight: 300;
+    font-weight: 400;
     overflow-x: hidden;
   }
 
@@ -44,183 +44,42 @@
     pointer-events:none; z-index:0; opacity:.6;
   }
 
-  /* ── HEADER ── */
-  header {
-    position: fixed; top:0; left:0; right:0; z-index:100;
-    display: flex; align-items:center; justify-content:space-between;
-    padding: 1.2rem 5%;
-    background: rgba(5,8,16,0.75);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
+  header{position:sticky;top:0;background:#060b17f5;z-index:10;border-bottom:1px solid #20304a}
+  nav,.intro{width:min(1160px,90%);margin:auto;display:flex;align-items:center}
+  nav{min-height:76px;gap:26px;font-size:15px}
+  nav a,.intro a{text-decoration:none;color:#c0cee5;font-weight:500}
+  nav a:hover{color:#66dcff}
+  .brand{display:flex;align-items:center;gap:8px;color:white;font-weight:800;font-size:20px;margin-right:auto;letter-spacing:-.7px}
+  .brand span{color:#5ddcff}
+  .cta,.outline{display:inline-block;padding:14px 20px;border-radius:9px;font-size:15px;font-weight:700}
+  a.cta{background:#65deff;color:#051326}
+  a.cta:hover{background:#acf2ff;color:#051326}
+  .outline{border:1px solid #395178;background:#101928}
+  .outline:hover{border-color:#65deff}
+  .hero{background:radial-gradient(ellipse 46% 90% at 76% 50%,#132b59,transparent),#080f20;border-bottom:1px solid #20304a}
+  .intro{display:grid;grid-template-columns:54% 46%;padding:40px 0}
+  h1{font-size:clamp(44px,5.3vw,76px);line-height:1.03;letter-spacing:-.06em;margin:22px 0}
+  h1 span{background:linear-gradient(100deg,#5ee6ff,#769bff 62%,#b495ff);background-clip:text;color:transparent}
+  .intro p{max-width:510px;font-size:18px;color:#b7c5dd;line-height:1.6}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  #orb{width:100%;display:block}
+  section{scroll-margin-top:76px}
+  #menu{display:none}
+  @media(max-width:930px){
+    nav{flex-wrap:wrap;gap:15px;min-height:66px;padding:12px 0}
+    #menu{display:block;color:#cce6ff;border:1px solid #385175;background:transparent;padding:9px;border-radius:7px}
+    nav .link{display:none}
+    nav.open .link{display:block;width:100%;order:2;padding:8px}
+    .brand{font-size:17px}
+    .intro{grid-template-columns:1fr;padding:42px 0 10px}
+    #orb{max-width:390px;justify-self:center}
+    .intro p{font-size:16px}
+    h1{font-size:clamp(36px,9vw,60px)}
+    .actions a{padding:12px;font-size:14px}
   }
-
-  .logo {
-    display:flex; align-items:center; gap:.6rem;
-    font-family: var(--font-head);
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--white);
-    letter-spacing: -.02em;
-  }
-
-  .logo span { color: var(--accent); }
-
-  nav { display:flex; gap:2rem; align-items:center; }
-
-  nav a {
-    text-decoration:none;
-    color: var(--muted);
-    font-size: .85rem;
-    font-weight: 500;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    transition: color .25s;
-  }
-  nav a:hover { color: var(--accent); }
-
-  .nav-cta {
-    background: var(--accent);
-    color: var(--bg) !important;
-    padding: .5rem 1.2rem;
-    border-radius: 4px;
-    font-weight: 700 !important;
-    transition: box-shadow .3s, transform .2s !important;
-  }
-  .nav-cta:hover {
-    box-shadow: 0 0 20px var(--accent);
-    transform: translateY(-1px);
-  }
-
-  /* ── HERO ── */
-  .hero {
-    position:relative; min-height:100vh;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden; padding-top:80px;
-  }
-
-  .video-bg {
-    position:absolute; inset:0; z-index:1;
-  }
-  .video-bg iframe {
-    width:100%; height:100%;
-    object-fit:cover;
-    pointer-events:none;
-    transform: scale(1.05);
-  }
-  .video-bg::after {
-    content:'';
-    position:absolute; inset:0;
-    background: linear-gradient(135deg, rgba(5,8,16,.92) 40%, rgba(5,8,16,.7) 100%);
-  }
-
-  .hero-content {
-    position:relative; z-index:2;
-    text-align:center;
-    max-width:850px;
-    padding: 0 2rem;
-  }
-
-  .hero-badge {
-    display:inline-flex; align-items:center; gap:.5rem;
-    background: rgba(0,180,255,.08);
-    border: 1px solid var(--border);
-    padding: .35rem 1rem;
-    border-radius:100px;
-    font-size:.75rem;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color: var(--accent);
-    margin-bottom:1.5rem;
-    animation: fadeUp .6s ease both;
-  }
-  .hero-badge span { width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite; }
-
-  .hero-content h1 {
-    font-family: var(--font-head);
-    font-size: clamp(2.4rem, 5.5vw, 4.5rem);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -.03em;
-    color: var(--white);
-    margin-bottom: 1.4rem;
-    animation: fadeUp .7s .1s ease both;
-  }
-
-  .hero-content h1 em {
-    font-style:normal;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  }
-
-  .hero-content p {
-    font-size:1.1rem;
-    line-height:1.7;
-    color: var(--muted);
-    max-width:580px;
-    margin: 0 auto 2.4rem;
-    animation: fadeUp .7s .2s ease both;
-  }
-
-  .hero-buttons {
-    display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
-    animation: fadeUp .7s .3s ease both;
-  }
-
-  .btn-primary {
-    display:inline-flex; align-items:center; gap:.5rem;
-    background: var(--accent);
-    color: var(--bg);
-    font-family: var(--font-head);
-    font-weight:700;
-    font-size:.95rem;
-    padding:.9rem 2rem;
-    border-radius:6px;
-    text-decoration:none;
-    transition: box-shadow .3s, transform .2s;
-    letter-spacing:-.01em;
-  }
-  .btn-primary:hover { box-shadow: 0 0 30px var(--glow); transform:translateY(-2px); }
-
-  .btn-ghost {
-    display:inline-flex; align-items:center; gap:.5rem;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-family: var(--font-head);
-    font-weight:600;
-    font-size:.95rem;
-    padding:.9rem 2rem;
-    border-radius:6px;
-    text-decoration:none;
-    transition: border-color .3s, background .3s;
-  }
-  .btn-ghost:hover { border-color:var(--accent); background:rgba(0,180,255,.06); }
-
-  .hero-socials {
-    display:flex; gap:1.5rem; justify-content:center;
-    margin-top:2.5rem;
-    animation: fadeUp .7s .4s ease both;
-  }
-  .hero-socials a {
-    color:var(--muted); text-decoration:none; font-size:.82rem;
-    letter-spacing:.08em; text-transform:uppercase;
-    transition:color .25s;
-    display:flex; align-items:center; gap:.4rem;
-  }
-  .hero-socials a:hover { color:var(--accent); }
-
-  /* scroll indicator */
-  .scroll-hint {
-    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
-    z-index:2; display:flex; flex-direction:column; align-items:center; gap:.4rem;
-    color:var(--muted); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
-    animation: fadeUp 1s .8s ease both;
-  }
-  .scroll-line {
-    width:1px; height:40px;
-    background: linear-gradient(to bottom, var(--accent), transparent);
-    animation: scrollPulse 2s infinite;
-  }
+  @media(max-width:400px){nav{gap:8px;font-size:13px}.brand{font-size:15px;gap:4px}}
+  @media(max-width:350px){.brand svg{display:none}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
   /* ── SECTION COMMON ── */
   section { position:relative; z-index:1; }
@@ -563,76 +422,41 @@
     .whatsapp-float { padding:.85rem; }
   }
 
-  @media(max-width:1050px) {
-    nav .hide-mob { display:none }
-    nav { gap:1rem }
-  }
-  @media(max-width:650px) {
-    header nav .nav-cta { display:none }
-    header .logo { font-size:clamp(.74rem,3.3vw,1rem); gap:.25rem }
-    header nav a { font-size:.72rem }
-  }
-  /* Fade-in on scroll via IntersectionObserver */
-  .reveal {
-    opacity:0; transform:translateY(28px);
-    transition: opacity .6s ease, transform .6s ease;
-  }
-  .reveal.visible { opacity:1; transform:none; }
+  .section-wrap{width:min(1160px,90%);padding:64px 0}
+  .videos-grid iframe,.contact-form-wrap iframe{width:100%;border:0}
+  .footer-links{justify-content:center}
+  @media(min-width:980px){.services-grid,.projects-grid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:979px){.services-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:700px){.services-grid,.projects-grid,.videos-grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="interview.css">
+<script defer src="drive-links.js"></script>
+<script defer src="interview.js"></script>
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">🚀 AI <span>Future Space</span></div>
-  <nav>
-    <a href="#" class="hide-mob">Home</a>
-    <a href="#services" class="hide-mob">Services</a>
-    <a href="#projects" class="hide-mob">Projects</a>
-    <a href="#videos" class="hide-mob">Videos</a>
-    <a href="products.html" style="color:var(--accent)">Products</a>
-    <a href="#contact" class="nav-cta">Get Started</a>
-  </nav>
-</header>
-
-<!-- HERO -->
+<header><nav aria-label="Main">
+<a class="brand" href="index.html"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="#55dfff" stroke-width="3"><path d="M2 28L15 4l13 24H17l-5-9"/></svg>AI <span>Future Space</span></a>
+<a class="link" href="#services">Services</a>
+<a class="link" href="#projects">Projects</a>
+<a class="link" href="#videos">Demos</a>
+<a href="products.html">Products</a>
+<a class="link cta" href="#contact">Get in touch ↗</a>
+<button id="menu" aria-expanded="false">Menu</button>
+</nav></header>
+<main>
 <section class="hero">
-  <div class="video-bg">
-    <iframe src="https://www.youtube.com/embed/hm0SXmSlvCE?autoplay=1&mute=1&loop=1&playlist=hm0SXmSlvCE&controls=0" frameborder="0" allow="autoplay" allowfullscreen></iframe>
-  </div>
-  <div class="hero-content">
-    <div class="hero-badge"><span></span> Serving Businesses Across India</div>
-    <h1>AI Automation &amp;<br><em>Computer Vision</em><br>Solutions</h1>
-    <p>Helping businesses automate workflows, monitor operations and build intelligent systems using Artificial Intelligence.</p>
-    <div class="hero-buttons">
-      <a class="btn-primary" href="https://wa.me/918920581628?text=Hello%20Ajit,%20I%20want%20AI%20services" target="_blank">
-        📲 Book Free Consultation
-      </a>
-      <a class="btn-ghost" href="#projects">View Projects →</a>
+  <div class="intro">
+    <div>
+      <div class="fde-label">AI engineering &nbsp; / &nbsp; India</div>
+      <h1>AI automation &amp;<br><span>computer vision</span></h1>
+      <p>We build AI systems that help teams monitor stores, spot driver fatigue and follow up with leads.</p>
+      <div class="actions"><a class="cta" href="#contact">Start a project ↗</a><a class="outline" href="products.html">Explore AI guides →</a></div>
     </div>
-    <div class="hero-socials">
-      <a href="https://www.linkedin.com/in/ajit-kumar-9261a2114/" target="_blank">💼 LinkedIn</a>
-      <a href="https://www.youtube.com/@Ajitkm8" target="_blank">▶ YouTube</a>
-    </div>
-  </div>
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-    Scroll
+    <canvas id="orb" width="1100" height="960" aria-hidden="true"></canvas>
   </div>
 </section>
-
-<!-- STATS -->
-<div class="stats reveal">
-  <div class="section-wrap" style="padding:0;">
-    <div class="stats-grid">
-      <div class="stat"><div class="stat-num">4+</div><div class="stat-label">AI Projects</div></div>
-      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Custom Built</div></div>
-      <div class="stat"><div class="stat-num">24hr</div><div class="stat-label">Response Time</div></div>
-      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Scalability</div></div>
-    </div>
-  </div>
-</div>
-
+<section id="interview" aria-label="Forward Deployed Engineer interview guides"></section>
 <!-- SERVICES -->
 <section id="services" class="services-bg">
   <div class="section-wrap">
@@ -642,7 +466,7 @@
       <div class="divider"></div>
       <p class="section-sub">We build intelligent systems that help businesses save time and increase efficiency.</p>
     </div>
-    <div class="services-grid reveal">
+    <div class="services-grid">
       <div class="service-card">
         <span class="service-icon">⚙️</span>
         <h3>AI Automation</h3>
@@ -676,7 +500,7 @@
       <div class="divider"></div>
       <p class="section-sub">Real-world AI solutions we have built for different industries.</p>
     </div>
-    <div class="projects-grid reveal">
+    <div class="projects-grid">
       <div class="project-card">
         <div class="project-num">01</div>
         <span class="project-tag">Retail AI</span>
@@ -714,15 +538,15 @@
       <div class="divider"></div>
       <p class="section-sub">Watch real AI systems in action — built by our team.</p>
     </div>
-    <div class="videos-grid reveal">
+    <div class="videos-grid">
       <div class="video-card">
-        <iframe height="220" src="https://www.youtube.com/embed/vmCLnPqpTrk" allowfullscreen></iframe>
+        <iframe loading="lazy" title="Shoplifting detection demo" height="220" src="https://www.youtube.com/embed/vmCLnPqpTrk" allowfullscreen></iframe>
         <div class="video-card-info">
           <h3>🎯 Shoplifting Detection Demo</h3>
         </div>
       </div>
       <div class="video-card">
-        <iframe height="220" src="https://www.youtube.com/embed/kY4oDS_rOIg" allowfullscreen></iframe>
+        <iframe loading="lazy" title="Number plate recognition demo" height="220" src="https://www.youtube.com/embed/kY4oDS_rOIg" allowfullscreen></iframe>
         <div class="video-card-info">
           <h3>🚗 Automatic Number Plate Recognition</h3>
         </div>
@@ -739,7 +563,7 @@
       <h2 class="section-title">Why AI Future Space</h2>
       <div class="divider"></div>
     </div>
-    <div class="why-grid reveal">
+    <div class="why-grid">
       <div class="why-card">
         <span class="why-icon">🔬</span>
         <h3>Real AI Expertise</h3>
@@ -787,16 +611,17 @@
           </div>
         </div>
       </div>
-      <div class="contact-form-wrap reveal">
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfHiPfEAyJMEEmO2Sx6JfXRQH2EMATS8WIRN4o2mHOHkC5HXQ/viewform?embedded=true" height="850" frameborder="0">Loading…</iframe>
+      <div class="contact-form-wrap">
+        <iframe loading="lazy" title="Project enquiry form" src="https://docs.google.com/forms/d/e/1FAIpQLSfHiPfEAyJMEEmO2Sx6JfXRQH2EMATS8WIRN4o2mHOHkC5HXQ/viewform?embedded=true" height="850" frameborder="0">Loading…</iframe>
       </div>
     </div>
   </div>
 </section>
 
+</main>
 <!-- FOOTER -->
 <footer>
-  <div class="footer-brand">🚀 AI <span>Future Space</span></div>
+  <div class="footer-brand">AI <span>Future Space</span></div>
   <div class="footer-links">
     <a href="#">Home</a>
     <a href="#services">Services</a>
@@ -807,24 +632,61 @@
     <a href="https://www.linkedin.com/in/ajit-kumar-9261a2114/" target="_blank">LinkedIn</a>
     <a href="https://www.youtube.com/@Ajitkm8" target="_blank">YouTube</a>
   </div>
-  <div class="footer-copy">© 2026 AI Future Space · Ajit Kumar</div>
+  <div class="footer-copy">© 2027 AI Future Space · Ajit Kumar</div>
 </footer>
 
 <!-- WHATSAPP FLOAT -->
-<a class="whatsapp-float" href="https://wa.me/918920581628?text=Hello%20Ajit,%20I%20am%20interested%20in%20AI%20services" target="_blank">
+<a class="whatsapp-float" aria-label="Chat on WhatsApp" href="https://wa.me/918920581628?text=Hello%20Ajit,%20I%20am%20interested%20in%20AI%20services" target="_blank">
   <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   <span>Chat on WhatsApp</span>
 </a>
 
 <script>
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if(e.isIntersecting) { e.target.classList.add('visible'); }
-    });
-  }, { threshold: 0.12 });
+  const nav = document.querySelector('nav')
+  const menu = document.querySelector('#menu')
+  function toggleMenu(open) {
+    nav.classList.toggle('open',open)
+    menu.setAttribute('aria-expanded',String(open))
+  }
+  menu.onclick=()=>toggleMenu(!nav.classList.contains('open'))
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))toggleMenu(false)})
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && nav.classList.contains('open')){toggleMenu(false);menu.focus()}
+  })
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  // A point sphere with orbital paths, drawn once at high resolution.
+  const ctx=document.querySelector('#orb').getContext('2d')
+  ctx.translate(550,480)
+  ctx.rotate(-0.38)
+  for(let i=0;i<3;i++){
+    ctx.beginPath()
+    ctx.ellipse(0,0,530-i*36,142+i*88,0,0,2*Math.PI)
+    ctx.strokeStyle=['#75eaff99','#78abff66','#987afa55'][i]
+    ctx.lineWidth=2
+    ctx.stroke()
+  }
+  for(let j=-36;j<=36;j++){
+    const lat=j*Math.PI/74
+    const count=Math.round(130*Math.cos(lat))
+    for(let k=0;k<count;k++){
+      const angle=k*2*Math.PI/count+lat*.65
+      const z=Math.sin(angle)*Math.cos(lat)
+      const x=370*Math.cos(angle)*Math.cos(lat)
+      const y=370*Math.sin(lat)
+      ctx.fillStyle='hsla('+(207+y*.105)+',100%,72%,'+(z<0?.14:.58+.38*z)+')'
+      ctx.beginPath()
+      ctx.arc(x,y,3+z*1.6,0,2*Math.PI)
+      ctx.fill()
+    }
+  }
+  for(const [x,y] of [[-424,85],[454,-91],[0,318]]){
+    ctx.shadowBlur=35
+    ctx.shadowColor='#5edaff'
+    ctx.fillStyle='#affaff'
+    ctx.beginPath()
+    ctx.arc(x,y,10,0,2*Math.PI)
+    ctx.fill()
+  }
 </script>
 </body>
 </html>
